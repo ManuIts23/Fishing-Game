@@ -43,20 +43,35 @@ void aggiorna(){
 
 }
 string nomeZona(){
+  if(zona==0 )return "costa";
+  if(zona==1) return "medio";
+  return "abisso";
+}
+
 
 }
-void mostraStato(){
-
-}
-bool attesa(){
-
-}
-void fineTurno(){
+void fineTurno(string r1,string r2){
+  impostaLed(LOW,LOW,LOW);
+  scrivi(0,r1);
+  scrivi(1,r2)
+  delay(1000);
 
 }
 
 void setup() {
-  // put your setup code here, to run once:
+  lcd.begin(16,2)
+  scrvi(0,"Fishing Game")
+
+  pinMode(ledVerde,OUTPUT);
+  pinMode(ledGiallo,OUTPUT);
+  pinMode(ledROsso,OUTPUT);
+  pinMode(pintBtn,INPUT);
+
+  servo.attack(pinservo);
+  servo.write(0);
+
+  randomSeed(analogRead(A1));
+  delay(1000):
 
 }
 
