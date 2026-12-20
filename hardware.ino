@@ -16,6 +16,12 @@ void aggiorna(){
         zona=1;
     }else zona=2;
 }
+void aspettaRilascio(){
+    while(digitalRead(pinBtn==HIGH)){
+        delay(10);
+    }
+    delay(50);
+}
 
 bool attesa(int ms){
     int tempo=0;
