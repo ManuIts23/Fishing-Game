@@ -54,5 +54,38 @@ void fasePesca(){
     int tempo=0;
     while(tempo<limite){
         aggiorna();
+
+        if(digitalRead(pinBtn)==HIGH){
+            double kg = random(pesoMin,pesoMax+1)/100;
+            pesoTotale= pesoTotale+kg;
+            catture= catture+1;
+
+            if(catture%3==0){
+                fineTurno("Livello "+string(livello)+"!!")
+
+            }else{
+                fineTurno("HA ABBOCCATO",String(kg)+" kg");
+            }
+            return;
+        }
+
+        int load=(limite-tempo)/5/limite;
+        string bar= "tira -> ";
+        for(int i=0;i<5;i++){
+            if(i<tacche){
+                load=load+"#";
+            }else {
+                barra=barra+"-";
+            }
+        }
+        scrivi(0,"HA ABBACCATO;")
+        scrivi(1,bar);
+
+        delay(10);
+        tempo=tempo+10;
+
+
+
     }
+    fineTurno("E' SCAPPATO","OPS....")
 }
