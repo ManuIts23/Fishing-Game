@@ -3,7 +3,7 @@ bool faseVerde(){
     return attesa(random(1500,3200));
 }
 bool faseGialla(){
-    impostaLed(Low,HIGH,LOW);
+    impostaLed(LOW,HIGH,LOW);
     return attesa(random(1200,2200));
 }
 bool finta(){
@@ -19,6 +19,7 @@ bool finta(){
             }
         }
     }
+    return false;
 }
 
 void fasePesca(){
@@ -45,7 +46,7 @@ void fasePesca(){
         pesoMax=400;
     }
 
-    limite=limite -(livello)*150;
+    limite=limite -(livello+1)*150;
 
     if(limite<400){
         limite=400;
@@ -56,12 +57,12 @@ void fasePesca(){
         aggiorna();
 
         if(digitalRead(pinBtn)==HIGH){
-            double kg = random(pesoMin,pesoMax+1)/100;
+            float kg = random(pesoMin,pesoMax+1)/100.0;
             pesoTotale= pesoTotale+kg;
             catture= catture+1;
 
             if(catture%3==0){
-                fineTurno("Livello "+string(livello)+"!!")
+                fineTurno("Livello "+string(livello)+"!!");
 
             }else{
                 fineTurno("HA ABBOCCATO",String(kg)+" kg");
@@ -69,16 +70,16 @@ void fasePesca(){
             return;
         }
 
-        int load=(limite-tempo)/5/limite;
+        int tacche=(limite-tempo)*5/limite;
         string bar= "tira -> ";
         for(int i=0;i<5;i++){
             if(i<tacche){
-                load=load+"#";
+                bar=bar+"#";
             }else {
-                barra=barra+"-";
+                bar=bar+"-";
             }
         }
-        scrivi(0,"HA ABBACCATO;")
+        scrivi(0,"HA ABBACCATO");
         scrivi(1,bar);
 
         delay(10);
@@ -87,5 +88,5 @@ void fasePesca(){
 
 
     }
-    fineTurno("E' SCAPPATO","OPS....")
+    fineTurno("E' SCAPPATO","OPS....");
 }

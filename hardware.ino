@@ -7,17 +7,17 @@ void impostaLed(int v,int g,int r){
 void aggiorna(){
     int pot= analogRead(pinPot);
     int angolo= map(pot,0,1023,0,180);
-    servo.Write(angolo);
+    servo.write(angolo);
 
     profondita= map(pot,0,1023,0,30);
     if(profondita<=10){
-        zona=0:
+        zona=0;
     }else if(profondita<=20){
         zona=1;
     }else zona=2;
 }
 void aspettaRilascio(){
-    while(digitalRead(pinBtn==HIGH)){
+    while(digitalRead(pinBtn)==HIGH){
         delay(10);
     }
     delay(50);
@@ -31,7 +31,7 @@ bool attesa(int ms){
     if(tempo%100==0){
         mostraStato();
     }
-    if(digitalRead(pinBtn)==High){
+    if(digitalRead(pinBtn)==HIGH){
         return true;
     }
     delay(10);

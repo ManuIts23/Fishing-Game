@@ -6,7 +6,6 @@ LiquidCrystal lcd(12, 11, 9, 8, 7, 6);
 Servo servo;
 
 int ledVerde=4;
-int ledGiallo=3
 int ledGiallo=3;
 int ledRosso=2:
 int pinServo=10;
@@ -23,10 +22,10 @@ void setup() {
 
   pinMode(ledVerde,OUTPUT);
   pinMode(ledGiallo,OUTPUT);
-  pinMode(ledROsso,OUTPUT);
-  pinMode(pintBtn,INPUT);
+  pinMode(ledRosso,OUTPUT);
+  pinMode(pinBtn,INPUT);
 
-  servo.attack(pinservo);
+  servo.attach(pinservo);
   servo.write(0);
 
   randomSeed(analogRead(A1));
@@ -34,6 +33,17 @@ void setup() {
 }
 
 void loop() {
-  
-
+  if(faseVerde()){
+    fineTurno("HAI TIRATO","TROPPO PRESTO")
+    return;
+  }
+  if(faseGiallo()){
+    fineTurno("HAI TIRATO","TROPPO PRESTO")
+    return;
+  }
+  if(finta()){
+    fineTurno("ERA UNA FINTA","E' SCAPPATO")
+    return;
+  }
+  fasePesca();
 }
